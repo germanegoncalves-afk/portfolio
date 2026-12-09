@@ -17,7 +17,7 @@ const SITE_CONFIG = {
     "Hola, soy German. Disfruto buscar mejores formas de hacer las cosas, probar ideas nuevas y llevarlas a la práctica. Hoy dedico mi tiempo a diseñar soluciones prácticas que simplifiquen el día a día.",
 
   // Video animado del Hero (si queda vacío "", usa heroImage o DEFAULT_HERO_SVG)
-  heroVideo: "german-animation.mp4",
+  heroVideo: "hero-es.mp4",
 
   // Imagen alternativa del Hero (también se usa como poster del video si está definida)
   heroImage: "",
