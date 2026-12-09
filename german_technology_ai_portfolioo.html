@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>German — Portafolio</title>
+
+  <!-- Favicon de la pestaña del navegador -->
+  <link rel="icon" href="./favicon.ico?v=2" sizes="any" />
+  <link rel="shortcut icon" href="./favicon.ico?v=2" type="image/x-icon" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./favicon.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./favicon.png?v=2" />
+
+  <!-- Tipografías: Inter (UI principal), JetBrains Mono (etiquetas técnicas) y Caveat (firma SVG) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS vía CDN y tokens personalizados del sitio -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            hand: ['Caveat', 'cursive'],
+          },
+          colors: {
+            canvas: '#F6F6F6',
+            ink: '#111111',
+            muted: '#666666',
+            hairline: '#E5E7EB',
+            coffee: '#F5F5F5',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ===================================================================== */
+    /* ANIMACIONES                                                           */
+    /* ===================================================================== */
+
+    /* Vapor sutil para la taza de café en la ilustración SVG de respaldo */
+    @keyframes steamRise {
+
+      0%,
+      100% {
+        opacity: 0.35;
+        transform: translateY(0px);
+      }
+
+      50% {
+        opacity: 0.85;
+        transform: translateY(-3px);
+      }
+    }
+
+    .animate-steam {
+      animation: steamRise 2.8s ease-in-out infinite;
+    }
+
+    /* Entrada suave para los paneles de los modales */
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.985);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ===================================================================== */
+    /* INTEGRACIÓN DEL VIDEO EN EL HERO                                      */
+    /* ===================================================================== */
+
+    /*
+     * El MP4 tiene un fondo claro (#FAFAFA) sobre el lienzo gris (#F6F6F6).
+     * `multiply` vuelve transparente el blanco puro contra el fondo del sitio,
+     * y las dos máscaras lineales cruzadas suavizan el 4% exterior de los bordes
+     * para evitar cortes rectangulares visibles.
+     */
+    .hero-video-shell {
+      mix-blend-mode: multiply;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      mask-composite: intersect;
+    }
+
+    /* Lleva el fondo casi blanco del video a blanco puro antes de aplicar multiply */
+    .hero-video-media {
+      filter: brightness(1.04) contrast(1.08);
+    }
+
+    /* ===================================================================== */
+    /* COMPONENTES Y MODALES                                                 */
+    /* ===================================================================== */
+
+    .modal-panel {
+      animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+
+<body class="bg-canvas text-ink font-sans antialiased selection:bg-neutral-900 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- BARRA DE NAVEGACIÓN SUPERIOR                                          -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-canvas/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+      <!-- Marca e indicador de estado actual -->
+      <a href="#top" class="group flex flex-col focus:outline-none">
+        <span id="nav-brand" class="text-lg font-bold tracking-tight text-ink leading-tight">
+          german.
+        </span>
+        <span class="flex items-center gap-1.5 mt-0.5 text-xs text-muted">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span id="nav-status">Creando algo nuevo</span>
+        </span>
+      </a>
+
+      <!-- Enlaces de navegación -->
+      <nav class="flex items-center gap-6 sm:gap-8 text-sm font-medium text-neutral-700">
+        <a href="#work" class="hover:text-ink transition-colors py-1">Proyectos</a>
+        <button type="button" id="nav-about-btn" class="hover:text-ink transition-colors py-1 cursor-pointer">
+          Acerca de mí
+        </button>
+        <a href="#contact" class="hover:text-ink transition-colors py-1">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENIDO PRINCIPAL                                                   -->
+  <!-- ===================================================================== -->
+  <main id="top">
+
+    <!-- =================================================================== -->
+    <!-- SECCIÓN HERO                                                        -->
+    <!-- =================================================================== -->
+    <section class="max-w-5xl mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-28">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 items-center">
+        <!-- Columna izquierda: jerarquía tipográfica y accesos rápidos -->
+        <div class="md:col-span-7 space-y-6">
+          <p id="hero-eyebrow" class="font-mono text-xs tracking-wider uppercase text-neutral-500">
+            PORTFOLIO 2026 // BUILDER
+          </p>
+
+          <h1 id="hero-headline"
+            class="text-[clamp(1.75rem,3.8vw,2.625rem)] font-bold tracking-tight text-ink leading-[1.12] [text-wrap:balance]">
+            Construyo soluciones con tecnología.<br />
+            IA, automatizaciones y software.
+          </h1>
+
+          <p id="hero-bio" class="text-base sm:text-[17px] text-muted leading-relaxed max-w-[54ch]">
+            Hola, soy German. Disfruto buscar mejores formas de hacer las cosas, probar ideas nuevas y llevarlas a la
+            práctica. Hoy dedico mi tiempo a diseñar soluciones prácticas que simplifiquen el día a día.
+          </p>
+
+          <!-- Enlaces de acción en línea -->
+          <div class="pt-2 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-ink">
+            <a href="#work" class="inline-flex items-center gap-1.5 hover:opacity-70 transition-opacity">
+              <span>&rarr; Ver proyectos</span>
+            </a>
+            <button type="button" id="hero-about-btn" class="hover:opacity-70 transition-opacity cursor-pointer">
+              Sobre mí
+            </button>
+            <a id="hero-github-link" href="https://github.com/germanegoncalves-afk" target="_blank"
+              rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:opacity-70 transition-opacity">
+              <span id="hero-github-label">github.com/german</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna derecha: ilustración animada del personaje (MP4 integrado al fondo) -->
+        <div class="md:col-span-5 flex justify-center md:justify-end">
+          <div id="hero-visual-container"
+            class="hero-video-shell w-full max-w-[360px] sm:max-w-[420px] md:max-w-none overflow-hidden bg-transparent">
+            <video id="hero-video" src="german-animation.mp4" autoplay muted loop playsinline preload="metadata"
+              aria-label="Ilustración animada de German"
+              class="hero-video-media block w-full aspect-square object-cover object-[46%_50%] scale-[1.10] origin-[50%_54%] bg-transparent select-none pointer-events-none"></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Separador sutil entre Hero y Proyectos -->
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="border-t border-hairline"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SECCIÓN DE PROYECTOS                                                -->
+    <!-- =================================================================== -->
+    <section id="work" class="max-w-5xl mx-auto px-6 py-16 md:py-24">
+      <div class="mb-10">
+        <h2 id="projects-heading" class="text-2xl sm:text-[28px] font-bold tracking-tight text-ink">
+          Ideas, IA &amp; proyectos
+        </h2>
+      </div>
+
+      <!-- Grilla responsiva 2x2 poblada dinámicamente desde SITE_CONFIG.projects -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECCIÓN DE CONTACTO ("¿Conversamos?")                               -->
+    <!-- =================================================================== -->
+    <section id="contact" class="w-full bg-coffee border-t border-hairline">
+      <div class="max-w-5xl mx-auto px-6 py-16 md:py-24">
+        <h2 class="text-[28px] sm:text-[32px] font-bold tracking-tight text-[#1F1F1F] mb-6">
+          ¿Conversamos?
+        </h2>
+
+        <!-- Tarjeta estilo chat -->
+        <div class="rounded-[24px] bg-white px-6 py-7 sm:px-8 sm:py-7 min-h-[230px] pb-24 sm:pb-28 space-y-3">
+          <!-- Mensaje 1 -->
+          <div class="flex items-center gap-3">
+            <div class="coffee-avatar w-11 h-11 rounded-full overflow-hidden bg-[#F7F7F7] shrink-0">
+              <img src="avatar.jpg" alt="German" class="w-full h-full rounded-full object-cover object-center" />
+            </div>
+            <div class="bg-[#EFEFEF] text-[#222222] text-[15px] sm:text-base px-5 py-[11px] rounded-full leading-snug">
+              ¿Tienes una idea en mente? ¿Te gustaría trabajar juntos? ¡Hablemos!
+            </div>
+          </div>
+
+          <!-- Mensaje 2 + botón para copiar el correo al portapapeles -->
+          <div class="flex items-center gap-3 flex-wrap sm:flex-nowrap">
+            <div class="coffee-avatar w-11 h-11 rounded-full overflow-hidden bg-[#F7F7F7] shrink-0">
+              <img src="avatar.jpg" alt="German" class="w-full h-full rounded-full object-cover object-center" />
+            </div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <div
+                class="bg-[#EFEFEF] text-[#222222] text-[15px] sm:text-base px-5 py-[11px] rounded-full leading-snug">
+                Escríbeme a: <span id="chat-email-text">germangt.tech@gmail.com</span>
+              </div>
+              <button type="button" id="copy-email-btn" title="Copiar correo" aria-label="Copiar correo"
+                class="relative w-[42px] h-[42px] rounded-full bg-[#EFEFEF] hover:bg-[#E5E5E5] text-[#222222] flex items-center justify-center transition-colors cursor-pointer shrink-0">
+                <!-- Ícono de sobre (estado inicial) -->
+                <svg id="copy-email-icon-envelope" class="w-[18px] h-[18px]" fill="none" stroke="currentColor"
+                  stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                </svg>
+                <!-- Ícono de confirmación (visible durante 2 s tras copiar) -->
+                <svg id="copy-email-icon-check" class="hidden w-[18px] h-[18px] text-emerald-600" fill="none"
+                  stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                <!-- Tooltip absoluto para no alterar el layout de las burbujas -->
+                <span id="copy-email-tooltip" role="status" aria-live="polite"
+                  class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-2.5 py-1 text-[11px] font-medium text-white opacity-0 translate-y-1 transition-all duration-150">
+                  Copiado
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filas inferiores de correo directo y redes sociales -->
+        <div class="mt-8 text-[15px] sm:text-base">
+          <div class="py-[18px] border-b border-[#E5E5E5] flex items-center justify-between gap-4">
+            <span class="text-[#7A7A7A]">Correo</span>
+            <a id="footer-email-link" href="mailto:germangt.tech@gmail.com"
+              class="text-[#222222] hover:opacity-70 transition-opacity font-normal">
+              germangt.tech@gmail.com
+            </a>
+          </div>
+
+          <div class="py-[18px] border-b border-[#E5E5E5] flex items-center justify-between gap-4">
+            <span class="text-[#7A7A7A]">Redes</span>
+            <div id="footer-socials" class="flex flex-wrap items-center justify-end gap-x-2 text-[#222222]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE DETALLE DE PROYECTO                                          -->
+  <!-- ===================================================================== -->
+  <div id="project-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4 sm:p-6" role="dialog"
+    aria-modal="true" aria-labelledby="modal-project-title">
+    <div
+      class="modal-panel bg-white border border-neutral-200 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-xl">
+      <!-- Encabezado del modal -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-hairline">
+        <span id="modal-project-tag" class="font-mono text-xs text-neutral-600 bg-neutral-100 px-2.5 py-1 rounded-md">
+          AI / Python
+        </span>
+        <button type="button" id="close-project-modal" aria-label="Close modal"
+          class="w-8 h-8 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-500 hover:text-ink transition-colors cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Vista previa del proyecto (captura o maqueta generada) -->
+      <div id="modal-project-preview"
+        class="w-full aspect-[16/10] bg-neutral-100 overflow-hidden border-b border-hairline"></div>
+
+      <!-- Cuerpo y enlaces del proyecto -->
+      <div class="p-6 space-y-4">
+        <h3 id="modal-project-title" class="text-2xl font-bold tracking-tight text-ink">
+          Project Title
+        </h3>
+        <p id="modal-project-desc" class="text-muted text-[15px] leading-relaxed">
+          Full project description goes here.
+        </p>
+        <div id="modal-project-links" class="pt-3 flex flex-wrap items-center gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL "ACERCA DE MÍ"                                                  -->
+  <!-- ===================================================================== -->
+  <div id="about-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4 sm:p-6" role="dialog"
+    aria-modal="true" aria-labelledby="about-modal-title">
+    <div class="modal-panel bg-white border border-neutral-200 rounded-2xl max-w-lg w-full shadow-xl overflow-hidden">
+      <!-- Encabezado del modal -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-hairline">
+        <span class="font-mono text-xs uppercase tracking-wider text-neutral-500">ACERCA DE MÍ</span>
+        <button type="button" id="close-about-modal" aria-label="Close about modal"
+          class="w-8 h-8 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-500 hover:text-ink transition-colors cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Perfil y biografía -->
+      <div class="p-6 space-y-5">
+        <div class="flex items-center gap-4">
+          <div
+            class="coffee-avatar w-14 h-14 rounded-full overflow-hidden border border-neutral-200 bg-neutral-50 shrink-0">
+          </div>
+          <div>
+            <h3 id="about-modal-title" class="text-xl font-bold text-ink">German</h3>
+            <p class="text-xs font-mono text-neutral-500">Cloud &middot; Sistemas &amp; Automatización</p>
+          </div>
+        </div>
+        <p id="about-modal-bio" class="text-muted text-[15px] leading-[1.6] whitespace-pre-line">Soy una persona
+          apasionada por la tecnología, la resolución de problemas y la mejora continua. Me interesa la administración
+          de sistemas, la infraestructura cloud y la automatización, explorando constantemente nuevas herramientas y
+          soluciones.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NOTIFICACIÓN TOAST (RESPALDO AL COPIAR CORREO)                        -->
+  <!-- ===================================================================== -->
+  <div id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-xs font-mono px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-200 translate-y-2">
+    Copied!
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONFIGURACIÓN CENTRALIZADA Y LÓGICA DE LA APLICACIÓN                  -->
+  <!-- ===================================================================== -->
+  <script>
+    /* ===================================================================== */
+    /* 1. CONFIGURACIÓN DEL SITIO (EDITAR CONTENIDO AQUÍ)                    */
+    /* ===================================================================== */
+
+    const SITE_CONFIG = {
+      // Marca y estado en la barra superior
+      brandName: "german.",
+      statusText: "Creando algo nuevo",
+
+      // Textos principales de la sección Hero
+      heroEyebrow: "PORTFOLIO 2026 // BUILDER",
+      heroHeadline: "Construyo soluciones con tecnología.\nIA, automatizaciones y software.",
+      heroBio:
+        "Hola, soy German. Disfruto buscar mejores formas de hacer las cosas, probar ideas nuevas y llevarlas a la práctica. Hoy dedico mi tiempo a diseñar soluciones prácticas que simplifiquen el día a día.",
+
+      // Video animado del Hero (si queda vacío "", usa heroImage o el SVG integrado)
+      heroVideo: "german-animation.mp4",
+
+      // Imagen alternativa del Hero (también sirve como poster del video si está definida)
+      heroImage: "",
+
+      // Foto de perfil para las burbujas del chat y el modal "Acerca de mí"
+      avatarImage: "avatar.jpg",
+
+      // Correo de contacto (usado en la burbuja, botón de copiado y fila inferior)
+      email: "germangt.tech@gmail.com",
+
+      // Redes sociales (mostradas en la sección de contacto y enlace GitHub del Hero)
+      socials: [
+        { name: "LinkedIn", url: "https://www.linkedin.com/in/gtdev/" },
+        { name: "Twitter", url: "https://x.com/your-username" },
+        { name: "GitHub", url: "https://github.com/germanegoncalves-afk" },
+      ],
+
+      // Biografía del modal "Acerca de mí"
+      aboutBio:
+        "Soy una persona apasionada por la tecnología, la resolución de problemas y la mejora continua. Me interesa la administración de sistemas, la infraestructura cloud y la automatización, explorando constantemente nuevas herramientas y soluciones.",
+
+      // Título de la sección de proyectos
+      projectsSectionTitle: "Ideas, IA & proyectos",
+
+      // Listado de proyectos (grilla 2x2; si `image` está vacío, se muestra una maqueta UI)
+      projects: [
+        {
+          title: "AI Agent Workspace",
+          summary: "Parallel LLM reasoning environment for automating multi-step workflows.",
+          fullDescription:
+            "A visual node-based workspace designed to run multiple AI agents in parallel. Built to move beyond linear chat threads by letting users branch prompts, compare outputs side-by-side, and chain automated tool calls.",
+          tag: "AI / Python",
+          image: "",
+          liveUrl: "https://example.com",
+          repoUrl: "https://github.com/german",
+          previewTheme: "agent-light",
+        },
+        {
+          title: "Synthesize",
+          summary: "Interactive prompt studio and generative code playground.",
+          fullDescription:
+            "A fast, keyboard-first prompt engineering studio with live TypeScript code execution, structured JSON output validation, and versioned prompt diffs for rapid AI prototyping.",
+          tag: "AI / TypeScript",
+          image: "",
+          liveUrl: "https://example.com",
+          repoUrl: "https://github.com/german",
+          previewTheme: "code-dark",
+        },
+        {
+          title: "DeltaDB Studio",
+          summary: "Lightweight vector search visualizer and indexing engine.",
+          fullDescription:
+            "A high-performance local vector database explorer built in Rust. Visualizes high-dimensional embeddings, latency metrics, and nearest-neighbor clusters in real time.",
+          tag: "Software / Rust",
+          image: "",
+          liveUrl: "https://example.com",
+          repoUrl: "https://github.com/german",
+          previewTheme: "analytics-dark",
+        },
+        {
+          title: "Automata",
+          summary: "Self-hosted workflow pipeline and personal developer tooling suite.",
+          fullDescription:
+            "A lightweight automation orchestrator for connecting webhooks, scheduled scripts, and AI summarization pipelines with clean telemetry and zero external lock-in.",
+          tag: "Tech / DevOps",
+          image: "",
+          liveUrl: "https://example.com",
+          repoUrl: "https://github.com/german",
+          previewTheme: "pipeline-slate",
+        },
+      ],
+    };
+
+    /* ===================================================================== */
+    /* 2. ILUSTRACIONES SVG DE RESPALDO                                      */
+    /* ===================================================================== */
+
+    // Ilustración monocromática usada como poster del video y respaldo del Hero
+    const DEFAULT_HERO_SVG = `
+      <svg viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto select-none">
+        <text x="242" y="48" fill="#111111" font-family="Caveat, cursive" font-size="25" font-weight="600">hi, I'm</text>
+        <text x="236" y="72" fill="#111111" font-family="Caveat, cursive" font-size="27" font-weight="600">German</text>
+        <path d="M270 84 C268 104, 256 114, 240 120" stroke="#111111" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M246 112 L238 121 L249 124" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M88 180 C82 180, 78 175, 80 170 C77 164, 83 157, 90 159 C94 153, 104 155, 105 162 C111 163, 113 171, 107 175 C106 181, 95 183, 88 180 Z" stroke="#111111" stroke-width="2" fill="#FFFFFF"/>
+        <path d="M22 262 L338 262" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M138 262 C140 218, 152 198, 178 198 C206 198, 224 214, 232 262 Z" fill="#18181B" stroke="#111111" stroke-width="2.2"/>
+        <path d="M168 184 L168 202 C168 208, 188 208, 188 202 L188 184 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <g fill="#18181B" stroke="#111111" stroke-width="2">
+          <circle cx="136" cy="136" r="14"/>
+          <circle cx="132" cy="116" r="15"/>
+          <circle cx="144" cy="96" r="16"/>
+          <circle cx="166" cy="86" r="17"/>
+          <circle cx="192" cy="88" r="16"/>
+          <circle cx="212" cy="102" r="15"/>
+          <circle cx="220" cy="124" r="14"/>
+          <circle cx="216" cy="146" r="12"/>
+        </g>
+        <path d="M136 142 C136 86, 218 86, 218 142" stroke="#111111" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M136 142 C136 86, 218 86, 218 142" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M144 134 C144 106, 208 106, 208 138 C208 172, 192 190, 174 190 C156 190, 144 170, 144 134 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+        <g fill="#18181B" stroke="#111111" stroke-width="1.8">
+          <circle cx="152" cy="112" r="10"/>
+          <circle cx="168" cy="108" r="11"/>
+          <circle cx="186" cy="110" r="10"/>
+          <circle cx="200" cy="118" r="9"/>
+          <path d="M174 114 C170 122, 178 126, 173 134" stroke="#18181B" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+        <rect x="148" y="138" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.6" stroke="#111111" stroke-width="2"/>
+        <rect x="178" y="138" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.6" stroke="#111111" stroke-width="2"/>
+        <path d="M170 146 L178 146" stroke="#111111" stroke-width="2"/>
+        <circle cx="159" cy="147" r="2.6" fill="#111111"/>
+        <circle cx="188" cy="147" r="2.6" fill="#111111"/>
+        <path d="M168 171 Q174 176 181 171" stroke="#111111" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <rect x="129" y="136" width="13" height="28" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+        <rect x="208" y="136" width="14" height="28" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+        <path d="M48 202 L126 202 C130 202, 132 205, 133 209 L144 262 L66 262 L44 209 C43 205, 45 202, 48 202 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="92" cy="232" r="6" fill="#18181B"/>
+        <path d="M144 262 L188 262" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M196 268 L234 256 L258 264 L220 278 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="274" y="226" width="32" height="36" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+        <path d="M306 234 C317 234, 317 252, 306 252" stroke="#111111" stroke-width="2.2" fill="none"/>
+        <g class="animate-steam" stroke="#111111" stroke-width="1.6" stroke-linecap="round" fill="none">
+          <path d="M284 218 C282 212, 286 208, 284 202"/>
+          <path d="M294 218 C292 212, 296 208, 294 202"/>
+        </g>
+      </svg>
+    `;
+
+    // Avatar monocromático de respaldo si SITE_CONFIG.avatarImage está vacío
+    const DEFAULT_AVATAR_SVG = `
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <rect width="100" height="100" fill="#FAFAFA"/>
+        <path d="M18 100 C20 76, 34 68, 50 68 C66 68, 80 76, 82 100 Z" fill="#18181B"/>
+        <circle cx="30" cy="40" r="10" fill="#18181B"/>
+        <circle cx="36" cy="28" r="11" fill="#18181B"/>
+        <circle cx="50" cy="24" r="12" fill="#18181B"/>
+        <circle cx="64" cy="28" r="11" fill="#18181B"/>
+        <circle cx="70" cy="40" r="10" fill="#18181B"/>
+        <path d="M26 46 C26 18, 74 18, 74 46" stroke="#111111" stroke-width="4.5" fill="none"/>
+        <circle cx="50" cy="48" r="19" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <circle cx="40" cy="33" r="6" fill="#18181B"/>
+        <circle cx="50" cy="31" r="6.5" fill="#18181B"/>
+        <circle cx="60" cy="33" r="6" fill="#18181B"/>
+        <rect x="35" y="44" width="12" height="9" rx="2.5" stroke="#111111" stroke-width="1.8" fill="#FFFFFF" fill-opacity="0.7"/>
+        <rect x="53" y="44" width="12" height="9" rx="2.5" stroke="#111111" stroke-width="1.8" fill="#FFFFFF" fill-opacity="0.7"/>
+        <line x1="47" y1="48" x2="53" y2="48" stroke="#111111" stroke-width="1.8"/>
+        <circle cx="41" cy="48.5" r="1.6" fill="#111111"/>
+        <circle cx="59" cy="48.5" r="1.6" fill="#111111"/>
+        <path d="M45 58 Q50 61.5 55 58" stroke="#111111" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <rect x="24" y="43" width="6" height="14" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+        <rect x="70" y="43" width="6" height="14" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+      </svg>
+    `;
+
+    /* ===================================================================== */
+    /* 3. HELPERS DE RENDERIZADO Y PREVIEWS                                  */
+    /* ===================================================================== */
+
+    const HERO_VIDEO_CLASSES =
+      "hero-video-media block w-full aspect-square object-cover object-[46%_50%] scale-[1.10] origin-[50%_54%] bg-transparent select-none pointer-events-none";
+
+    // Devuelve la ruta del poster del video: imagen personalizada o SVG original codificado
+    function getHeroPosterUri() {
+      if (SITE_CONFIG.heroImage && SITE_CONFIG.heroImage.trim() !== "") {
+        return SITE_CONFIG.heroImage;
+      }
+      const sizedSvg = DEFAULT_HERO_SVG.trim().replace("<svg ", '<svg width="360" height="320" ');
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(sizedSvg)}`;
+    }
+
+    // Genera la captura personalizada del proyecto o una maqueta UI temática de respaldo
+    function getPreviewMarkup(project) {
+      if (project.image && project.image.trim() !== "") {
+        return `<img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" onerror="this.style.display='none'" />`;
+      }
+
+      switch (project.previewTheme) {
+        case "agent-light":
+          return `
+            <div class="w-full h-full bg-[#F8FAFC] p-5 flex flex-col justify-between select-none relative overflow-hidden">
+              <div class="flex items-center justify-between border-b border-neutral-200 pb-2.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-neutral-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-neutral-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-neutral-300"></span>
+                </div>
+                <span class="font-mono text-[10px] text-neutral-400">agent-canvas.flow</span>
+                <span class="text-[10px] font-medium bg-blue-600 text-white px-2 py-0.5 rounded">Run</span>
+              </div>
+              <div class="grid grid-cols-3 gap-3 my-auto py-3">
+                <div class="bg-white border border-neutral-200 rounded-lg p-2.5 shadow-2xs">
+                  <div class="text-[9px] font-mono text-blue-600 mb-1">PLANNER</div>
+                  <div class="h-1.5 w-4/5 bg-neutral-200 rounded mb-1.5"></div>
+                  <div class="h-1.5 w-3/5 bg-neutral-100 rounded"></div>
+                </div>
+                <div class="bg-white border border-blue-200 rounded-lg p-2.5 shadow-2xs ring-2 ring-blue-50">
+                  <div class="text-[9px] font-mono text-emerald-600 mb-1">RESEARCH</div>
+                  <div class="h-1.5 w-full bg-neutral-200 rounded mb-1.5"></div>
+                  <div class="h-1.5 w-2/3 bg-neutral-100 rounded"></div>
+                </div>
+                <div class="bg-white border border-neutral-200 rounded-lg p-2.5 shadow-2xs">
+                  <div class="text-[9px] font-mono text-purple-600 mb-1">SYNTHESIS</div>
+                  <div class="h-1.5 w-5/6 bg-neutral-200 rounded mb-1.5"></div>
+                  <div class="h-1.5 w-1/2 bg-neutral-100 rounded"></div>
+                </div>
+              </div>
+              <div class="bg-white border border-neutral-200 rounded-lg px-3 py-2 flex items-center justify-between">
+                <span class="text-[10px] text-neutral-400 font-mono">3 agents active &middot; 1.2s</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              </div>
+            </div>
+          `;
+
+        case "code-dark":
+          return `
+            <div class="w-full h-full bg-[#0F1117] p-5 flex flex-col justify-between select-none text-neutral-300 font-mono">
+              <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                </div>
+                <span class="text-[10px] text-neutral-500">synthesize.ts</span>
+                <span class="text-[10px] text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">v2.4</span>
+              </div>
+              <div class="space-y-1.5 text-[11px] leading-relaxed my-auto py-2">
+                <div><span class="text-purple-400">const</span> <span class="text-blue-300">prompt</span> = <span class="text-emerald-300">createStudio</span>({</div>
+                <div class="pl-4"><span class="text-neutral-400">model:</span> <span class="text-amber-300">"llm-pro-latest"</span>,</div>
+                <div class="pl-4"><span class="text-neutral-400">stream:</span> <span class="text-rose-400">true</span>,</div>
+                <div class="pl-4"><span class="text-neutral-400">temperature:</span> <span class="text-blue-300">0.2</span></div>
+                <div>});</div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-neutral-500 border-t border-white/10 pt-2">
+                <span>TypeScript &middot; Ready</span>
+                <span class="text-emerald-400">98 tokens/s</span>
+              </div>
+            </div>
+          `;
+
+        case "analytics-dark":
+          return `
+            <div class="w-full h-full bg-[#0B0D10] p-5 flex flex-col justify-between select-none text-white">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] text-neutral-400">DELTADB // VECTOR INDEX</span>
+                <span class="font-mono text-[10px] text-emerald-400">99.98% recall</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5 my-2">
+                <div class="bg-white/5 border border-white/10 rounded-lg p-2">
+                  <div class="text-[9px] text-neutral-400">Latency</div>
+                  <div class="text-sm font-bold font-mono">4.2ms</div>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-lg p-2">
+                  <div class="text-[9px] text-neutral-400">Vectors</div>
+                  <div class="text-sm font-bold font-mono">1.4M</div>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-lg p-2">
+                  <div class="text-[9px] text-neutral-400">Dims</div>
+                  <div class="text-sm font-bold font-mono">1536</div>
+                </div>
+              </div>
+              <div class="flex items-end gap-1.5 h-16 pt-2">
+                <div class="flex-1 bg-emerald-500/30 rounded-t h-[35%]"></div>
+                <div class="flex-1 bg-emerald-500/45 rounded-t h-[55%]"></div>
+                <div class="flex-1 bg-emerald-500/60 rounded-t h-[45%]"></div>
+                <div class="flex-1 bg-emerald-500/80 rounded-t h-[80%]"></div>
+                <div class="flex-1 bg-emerald-400 rounded-t h-[95%]"></div>
+                <div class="flex-1 bg-emerald-500/70 rounded-t h-[65%]"></div>
+                <div class="flex-1 bg-emerald-500/50 rounded-t h-[50%]"></div>
+                <div class="flex-1 bg-emerald-500/90 rounded-t h-[85%]"></div>
+              </div>
+            </div>
+          `;
+
+        default:
+          return `
+            <div class="w-full h-full bg-[#1C2331] p-5 flex flex-col justify-between select-none text-slate-200">
+              <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                <span class="font-mono text-[10px] text-slate-400">AUTOMATA // PIPELINE</span>
+                <span class="text-[10px] bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded font-mono">Active</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 my-auto py-3">
+                <div class="flex-1 bg-slate-800/90 border border-slate-700 rounded-lg p-2.5 text-center">
+                  <div class="text-[10px] font-mono text-sky-300">Trigger</div>
+                  <div class="text-[9px] text-slate-400 mt-0.5">Webhook</div>
+                </div>
+                <div class="w-4 h-px bg-slate-500"></div>
+                <div class="flex-1 bg-slate-800/90 border border-sky-500/50 rounded-lg p-2.5 text-center">
+                  <div class="text-[10px] font-mono text-emerald-300">Process</div>
+                  <div class="text-[9px] text-slate-400 mt-0.5">LLM Node</div>
+                </div>
+                <div class="w-4 h-px bg-slate-500"></div>
+                <div class="flex-1 bg-slate-800/90 border border-slate-700 rounded-lg p-2.5 text-center">
+                  <div class="text-[10px] font-mono text-amber-300">Deploy</div>
+                  <div class="text-[9px] text-slate-400 mt-0.5">Notify</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
+                <span>14 workflows running</span>
+                <span class="text-emerald-400">0 errors</span>
+              </div>
+            </div>
+          `;
+      }
+    }
+
+    // Construye una tarjeta accesible de proyecto con soporte para clic y teclado
+    function createProjectCard(project, index) {
+      const card = document.createElement("article");
+      card.className =
+        "group rounded-2xl bg-white border border-neutral-200 overflow-hidden cursor-pointer transition-all duration-200 hover:border-neutral-300 hover:shadow-sm flex flex-col";
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", `Open details for ${project.title}`);
+
+      card.innerHTML = `
+        <div class="w-full aspect-[16/10] bg-neutral-100 overflow-hidden border-b border-neutral-100">
+          ${getPreviewMarkup(project)}
+        </div>
+        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+          <div>
+            <h3 class="text-[17px] font-semibold tracking-tight text-ink group-hover:opacity-80 transition-opacity">
+              ${project.title}
+            </h3>
+            <p class="mt-1.5 text-sm text-muted leading-relaxed">
+              ${project.summary}
+            </p>
+          </div>
+          <div>
+            <span class="inline-block font-mono text-[11px] text-neutral-600 bg-neutral-100 px-2.5 py-1 rounded-md">
+              ${project.tag}
+            </span>
+          </div>
+        </div>
+      `;
+
+      const openHandler = () => openProjectModal(index);
+      card.addEventListener("click", openHandler);
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openHandler();
+        }
+      });
+
+      return card;
+    }
+
+    /* ===================================================================== */
+    /* 4. RENDERIZADO PRINCIPAL DESDE SITE_CONFIG                            */
+    /* ===================================================================== */
+
+    // Sincroniza el bloque visual del Hero (reutilizando el <video> inicial para evitar parpadeos)
+    function renderHeroVisual() {
+      const heroVisualContainer = document.getElementById("hero-visual-container");
+      const heroPoster = getHeroPosterUri();
+
+      if (SITE_CONFIG.heroVideo && SITE_CONFIG.heroVideo.trim() !== "") {
+        const existingVideo = document.getElementById("hero-video");
+        if (existingVideo) {
+          existingVideo.poster = heroPoster;
+          if (existingVideo.getAttribute("src") !== SITE_CONFIG.heroVideo) {
+            existingVideo.src = SITE_CONFIG.heroVideo;
+          }
+          existingVideo.muted = true;
+          existingVideo.play().catch(() => { });
+        } else {
+          heroVisualContainer.innerHTML = `
+            <video id="hero-video" src="${SITE_CONFIG.heroVideo}" poster="${heroPoster}" autoplay muted loop playsinline preload="metadata" aria-label="Ilustración animada de German" class="${HERO_VIDEO_CLASSES}"></video>
+          `;
+        }
+        return;
+      }
+
+      if (SITE_CONFIG.heroImage && SITE_CONFIG.heroImage.trim() !== "") {
+        heroVisualContainer.innerHTML = `<img src="${SITE_CONFIG.heroImage}" alt="Hero Illustration" class="w-full h-auto object-contain rounded-xl" />`;
+        return;
+      }
+
+      heroVisualContainer.innerHTML = DEFAULT_HERO_SVG;
+    }
+
+    // Pobla toda la interfaz con los datos centralizados en SITE_CONFIG
+    function renderPortfolio() {
+      // Marca y estado en la navegación
+      document.getElementById("nav-brand").textContent = SITE_CONFIG.brandName;
+      document.getElementById("nav-status").textContent = SITE_CONFIG.statusText;
+
+      // Textos y enlace GitHub del Hero
+      document.getElementById("hero-eyebrow").textContent = SITE_CONFIG.heroEyebrow;
+      document.getElementById("hero-headline").innerHTML = SITE_CONFIG.heroHeadline.replace(/\n/g, "<br />");
+      document.getElementById("hero-bio").textContent = SITE_CONFIG.heroBio;
+
+      const githubSocial = SITE_CONFIG.socials.find((social) =>
+        social.name.toLowerCase().includes("github")
+      );
+      const heroGithubLink = document.getElementById("hero-github-link");
+      if (githubSocial) {
+        heroGithubLink.href = githubSocial.url;
+        document.getElementById("hero-github-label").textContent = "github.com/german";
+      } else {
+        heroGithubLink.style.display = "none";
+      }
+
+      // Visual del Hero (video animado o respaldo)
+      renderHeroVisual();
+
+      // Avatares (sección de contacto + modal "Acerca de mí") y biografía del modal
+      const hasCustomAvatar = Boolean(SITE_CONFIG.avatarImage && SITE_CONFIG.avatarImage.trim() !== "");
+      document.querySelectorAll(".coffee-avatar").forEach((container) => {
+        container.innerHTML = hasCustomAvatar
+          ? `<img src="${SITE_CONFIG.avatarImage}" alt="German" class="w-full h-full rounded-full object-cover object-center" />`
+          : DEFAULT_AVATAR_SVG;
+      });
+      document.getElementById("about-modal-bio").textContent = SITE_CONFIG.aboutBio;
+
+      // Grilla de proyectos
+      document.getElementById("projects-heading").textContent = SITE_CONFIG.projectsSectionTitle;
+      const projectsGrid = document.getElementById("projects-grid");
+      projectsGrid.innerHTML = "";
+      SITE_CONFIG.projects.forEach((project, index) => {
+        projectsGrid.appendChild(createProjectCard(project, index));
+      });
+
+      // Sección de contacto (correo y redes sociales)
+      document.getElementById("chat-email-text").textContent = SITE_CONFIG.email;
+
+      const footerEmailLink = document.getElementById("footer-email-link");
+      footerEmailLink.href = `mailto:${SITE_CONFIG.email}`;
+      footerEmailLink.textContent = SITE_CONFIG.email;
+
+      const footerSocials = document.getElementById("footer-socials");
+      footerSocials.innerHTML = SITE_CONFIG.socials
+        .map(
+          (social) =>
+            `<a href="${social.url}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#222222]/60 hover:decoration-[#222222] transition-colors">${social.name}</a>`
+        )
+        .join('<span class="text-[#7A7A7A] select-none">&middot;</span>');
+    }
+
+    /* ===================================================================== */
+    /* 5. MODALES (PROYECTOS Y "ACERCA DE MÍ")                               */
+    /* ===================================================================== */
+
+    const projectModal = document.getElementById("project-modal");
+    const aboutModal = document.getElementById("about-modal");
+
+    function showModal(modalElement) {
+      modalElement.classList.remove("hidden");
+      modalElement.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function openProjectModal(index) {
+      const project = SITE_CONFIG.projects[index];
+      if (!project) return;
+
+      document.getElementById("modal-project-tag").textContent = project.tag;
+      document.getElementById("modal-project-title").textContent = project.title;
+      document.getElementById("modal-project-desc").textContent =
+        project.fullDescription || project.summary;
+      document.getElementById("modal-project-preview").innerHTML = getPreviewMarkup(project);
+
+      const linksContainer = document.getElementById("modal-project-links");
+      linksContainer.innerHTML = "";
+
+      if (project.liveUrl) {
+        linksContainer.innerHTML += `
+          <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 bg-ink text-white text-sm font-medium px-4 py-2.5 rounded-xl hover:bg-neutral-800 transition-colors">
+            Live Demo <span aria-hidden="true">&#8599;</span>
+          </a>
+        `;
+      }
+      if (project.repoUrl) {
+        linksContainer.innerHTML += `
+          <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 bg-neutral-100 text-ink text-sm font-medium px-4 py-2.5 rounded-xl hover:bg-neutral-200 transition-colors">
+            GitHub <span aria-hidden="true">&#8599;</span>
+          </a>
+        `;
+      }
+
+      showModal(projectModal);
+    }
+
+    function openAboutModal() {
+      showModal(aboutModal);
+    }
+
+    function closeAllModals() {
+      [projectModal, aboutModal].forEach((modal) => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      });
+      document.body.style.overflow = "";
+    }
+
+    /* ===================================================================== */
+    /* 6. PORTAPAPELES Y FEEDBACK VISUAL                                     */
+    /* ===================================================================== */
+
+    let toastTimeout;
+    let copyFeedbackTimeout;
+
+    // Notificación flotante de respaldo si falla la copia al portapapeles
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2000);
+    }
+
+    // Intenta usar la Clipboard API moderna y cae en execCommand para funcionar también en file:// o iframes
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {
+          // Continúa con el respaldo compatible con contextos sin HTTPS
+        }
+      }
+
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      tempInput.setAttribute("readonly", "");
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
+      tempInput.style.left = "-9999px";
+      document.body.appendChild(tempInput);
+      tempInput.focus();
+      tempInput.select();
+
+      const copied = document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      return copied;
+    }
+
+    // Copia el correo y muestra el ícono de check + tooltip durante 2 segundos
+    async function handleCopyEmail() {
+      const envelopeIcon = document.getElementById("copy-email-icon-envelope");
+      const checkIcon = document.getElementById("copy-email-icon-check");
+      const tooltip = document.getElementById("copy-email-tooltip");
+
+      try {
+        await copyTextToClipboard(SITE_CONFIG.email);
+
+        envelopeIcon.classList.add("hidden");
+        checkIcon.classList.remove("hidden");
+        tooltip.classList.remove("opacity-0", "translate-y-1");
+        tooltip.classList.add("opacity-100", "translate-y-0");
+
+        clearTimeout(copyFeedbackTimeout);
+        copyFeedbackTimeout = setTimeout(() => {
+          envelopeIcon.classList.remove("hidden");
+          checkIcon.classList.add("hidden");
+          tooltip.classList.add("opacity-0", "translate-y-1");
+          tooltip.classList.remove("opacity-100", "translate-y-0");
+        }, 2000);
+      } catch (_) {
+        showToast(SITE_CONFIG.email);
+      }
+    }
+
+    /* ===================================================================== */
+    /* 7. INICIALIZACIÓN Y EVENTOS                                           */
+    /* ===================================================================== */
+
+    function initEventListeners() {
+      // Botones de apertura y cierre de modales
+      document.getElementById("close-project-modal").addEventListener("click", closeAllModals);
+      document.getElementById("close-about-modal").addEventListener("click", closeAllModals);
+      document.getElementById("nav-about-btn").addEventListener("click", openAboutModal);
+      document.getElementById("hero-about-btn").addEventListener("click", openAboutModal);
+
+      // Cierre al hacer clic en el fondo oscurecido o al presionar Escape
+      [projectModal, aboutModal].forEach((modal) => {
+        modal.addEventListener("click", (event) => {
+          if (event.target === modal) closeAllModals();
+        });
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeAllModals();
+      });
+
+      // Botón de copiado de correo en la tarjeta de chat
+      document.getElementById("copy-email-btn").addEventListener("click", handleCopyEmail);
+    }
+
+    initEventListeners();
+    renderPortfolio();
+  </script>
+</body>
+
+</html>
